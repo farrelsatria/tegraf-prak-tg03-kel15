@@ -70,10 +70,24 @@ Ikuti langkah-langkah berikut untuk menjalankan program python penyelesaian perm
 
 1. Prasyarat
     * Python versi 3.10 atau lebih terbaru
-    * Tkinter (sudah termasuk pada instalasi Python standar). Cek dengan :
+    * Tkinter (umumnya sudah termasuk pada instalasi Python standar). Cek dengan:
         ```bash
         python3 -m tkinter
         ```
+    * Jika perintah pengecekan gagal, install Tkinter sesuai sistem operasi dan distribusi Python yang digunakan:
+        * Debian/Ubuntu:
+            ```bash
+            sudo apt update
+            sudo apt install python3-tk
+            ```
+        * macOS dengan Homebrew: versi paket Tkinter harus sesuai dengan versi minor Python. Contoh untuk Python 3.14:
+            ```bash
+            brew install python@3.14 python-tk@3.14
+            ```
+            Jika Python dari Homebrew sudah terpasang, cukup instal paket Tkinter yang sesuai, misalnya `brew install python-tk@3.14`. Ganti `3.14` dengan versi Python yang digunakan.
+        * Windows: jalankan kembali installer Python, pilih **Modify**, lalu pastikan komponen **Tcl/Tk and IDLE** terpilih.
+        * Distribusi Linux lain: instal paket Tkinter melalui package manager distribusi tersebut. Nama paket dapat berbeda; pastikan paketnya sesuai dengan versi Python yang digunakan.
+    * Setelah instalasi, cek kembali dengan `python3 -m tkinter`. Jika menggunakan virtual environment, pastikan environment dibuat dengan interpreter Python yang sama.
 2. Clone repository ini dan masuk ke direktori source code
    ```bash
    git clone https://github.com/farrelsatria/tegraf-prak-tg03-kel15.git
