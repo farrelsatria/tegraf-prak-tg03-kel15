@@ -52,14 +52,56 @@ Setelah tour ditemukan, hasilnya diverifikasi sebelum ditampilkan, seluruh 64 ko
 
 ```
 tegraf-prak-tg03-kel15/
-|-- img/                    # folder image untuk dokumentasi
-|-- src/                    # folder source code
-|-- TG03-Traversal.pptx     # file pptx materi traversal
-|-- README.md               # file markdown penjelasan repository
+|-- .gitignore              # aturan file yang tidak perlu dilacak Git
+|-- img/                    # gambar untuk dokumentasi
+|-- src/                    # source code program
+|   |-- board.py            # konstanta papan, koordinat, notasi, dan gerakan kuda
+|   |-- verifier.py         # validasi rute open tour dan closed tour
+|   |-- solver.py           # pencarian rute dengan backtracking dan Warnsdorff
+|   |-- gui.py              # antarmuka Tkinter dan animasi rute
+|   `-- main.py             # entry point untuk menjalankan aplikasi
+|-- TG03-Traversal.pptx     # materi presentasi traversal
+`-- README.md               # dokumentasi proyek dan cara kerja program
 ```
 
 ## C. Cara Menjalankan Program
 
+Ikuti langkah-langkah berikut untuk menjalankan program python penyelesaian permasalahan "The Knight's Tour".
 
+1. Prasyarat
+    * Python versi 3.10 atau lebih terbaru
+    * Tkinter (sudah termasuk pada instalasi Python standar). Cek dengan :
+        ```bash
+        python3 -m tkinter
+        ```
+2. Clone repository ini dan masuk ke direktori source code
+   ```bash
+   git clone https://github.com/farrelsatria/tegraf-prak-tg03-kel15.git
+   cd tegraf-prak-tg03-kel15/src/
+   ```
+3. Persiapkan venv (opsional)
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+4. Jalankan program
+   ```bash
+   # tanpa venv
+   python3 main.py
+   ```
+   ```bash
+   # dengan venv
+   python main.py
+   ```
+5. Klik salah satu kotak untuk memulai program. Panel di sisi kanan digunakan untuk memilih mode, algoritma, kecepatan rute, dan melihat hasil statistik dari program.
 
-## D. Tabel Hasil Uji
+## D. Tabel Hasil Uji (Start dari A1)
+
+|Mode|Algoritma|Hasil|
+|-|-|-|
+|Open Tour|Warnsdorff + Backtracking|![](/img/open-1.jpeg)|
+|Open Tour|Backtracking|![](/img/open-2.jpeg)|
+|Closed Tour|Warnsdorff + Backtracking|![](/img/closed-1.jpeg)|
+|Closed Tour|Backtracking|![](/img/closed-2.jpeg)|
+
+Pada backtracking biasa, langkah dicoba berdasarkan urutan tetap tanpa heuristik Warnsdorff untuk memprioritaskan kotak yang memiliki pilihan langkah paling sedikit. Akibatnya, pencarian dapat menjelajahi sangat banyak kemungkinan. Pada program ini, pencarian dihentikan setelah mencapai batas 500.000 backtrack dan hanya dilakukan satu kali percobaan. Karena itu, hasil “tidak ditemukan” berarti pencarian berhenti sebelum menemukan rute, bukan berarti rute tersebut tidak ada. Pada closed tour, syarat tambahan bahwa kotak terakhir harus terhubung ke kotak awal membuat pencariannya lebih ketat.
